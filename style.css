@@ -351,3 +351,16 @@ a { color: var(--accent); }
 }
 .start-edit small { font-size: .9rem; opacity: .9; }
 .se-emoji { font-size: 2rem; }
+
+/* כותרת: שביל החלב */
+.stars { font-size: 1.1rem; vertical-align: middle; }
+.tagline { margin: 1px 0 0; font-size: .95rem; font-weight: 500; opacity: .95; }
+.top .sub { font-size: .78rem; opacity: .8; }
+.top {
+  background:
+    radial-gradient(circle at 18% 30%, rgba(255,255,255,.35) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 32% 70%, rgba(255,255,255,.3) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 48% 22%, rgba(255,255,255,.35) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 8% 75%, rgba(255,255,255,.25) 0 1px, transparent 1.5px),
+    linear-gradient(135deg, var(--head-1), var(--head-2));
+}

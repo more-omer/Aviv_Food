@@ -315,7 +315,7 @@
   function render() {
     const p = state.data.profile;
     $("#childName").textContent = p.name || "התינוק";
-    document.title = `מה עם ${p.name || "התינוק"}? 🍼`;
+    document.title = `שביל החלב · ${p.name || "התינוק"} 🍼`;
     const editor = !!state.token;
     $("#quickAdd").classList.toggle("hidden", !editor);
     $("#startEdit").classList.toggle("hidden", editor);
@@ -865,7 +865,7 @@
     ["#whoSect", "#inviteSect", "#profileSect", "#logoutBtn"].forEach((s) => $(s).classList.toggle("hidden", !editor));
     if (editor) {
       const name = p.name || "התינוק";
-      const text = `היי! 👶 זה הקישור למעקב של ${name}. לוחצים עליו פעם אחת, בוחרים מי אתם, ומשם אפשר לעדכן האכלות וחיתולים:\n${inviteLink()}`;
+      const text = `היי! 👶 זה הקישור ל"שביל החלב", המעקב של ${name}. לוחצים עליו פעם אחת, בוחרים מי אתם, ומשם אפשר לעדכן האכלות וחיתולים:\n${inviteLink()}`;
       $("#inviteWa").href = `https://wa.me/?text=${encodeURIComponent(text)}`;
     }
     fillParentPills("me", $("#settingsDialog"));
