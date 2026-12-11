@@ -318,6 +318,7 @@
     document.title = `מה עם ${p.name || "התינוק"}? 🍼`;
     const editor = !!state.token;
     $("#quickAdd").classList.toggle("hidden", !editor);
+    $("#startEdit").classList.toggle("hidden", editor);
     $("#addCheckupBtn").classList.toggle("hidden", !editor);
     renderStatusLine();
     renderStatus();
@@ -860,6 +861,7 @@
     f.token.value = state.token;
     $("#settingsMsg").textContent = "";
     $("#joinHint").classList.toggle("hidden", editor);
+    $("#techSect").open = !editor;
     ["#whoSect", "#inviteSect", "#profileSect", "#logoutBtn"].forEach((s) => $(s).classList.toggle("hidden", !editor));
     if (editor) {
       const name = p.name || "התינוק";
@@ -1108,6 +1110,7 @@
 
     $$("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
     $("#settingsBtn").addEventListener("click", openSettings);
+    $("#startEdit").addEventListener("click", openSettings);
     $("#settingsForm").addEventListener("submit", saveSettings);
     $("#joinForm").addEventListener("submit", saveJoin);
     $("#joinWho").addEventListener("click", (e) => {

@@ -343,3 +343,11 @@ a { color: var(--accent); }
 #techSect { border-top: 1px solid var(--line); padding-top: 10px; }
 #techSect summary { color: var(--muted); cursor: pointer; }
 #techSect[open] { display: flex; flex-direction: column; gap: 10px; }
+
+.start-edit {
+  display: flex; align-items: center; gap: 14px; width: 100%; margin: 12px 0 4px; padding: 16px 18px;
+  border: 0; border-radius: 18px; background: var(--accent); color: var(--accent-ink); text-align: start;
+  font-size: 1.1rem; box-shadow: var(--shadow);
+}
+.start-edit small { font-size: .9rem; opacity: .9; }
+.se-emoji { font-size: 2rem; }
