@@ -13,6 +13,7 @@
   {"id":"mxw9sgo72q4v","at":"2026-12-20T21:51","type":"feed","by":"אבא","method":"bottle","ml":60,"milk":"formula"},
   {"id":"mxwazfacalw8","at":"2026-12-20T22:33","by":"אבא","type":"burp"},
   {"id":"mxwazqfd7ru6","at":"2026-12-20T22:33","type":"feed","by":"אבא","method":"bottle","ml":30,"milk":"formula"},
-  {"id":"mxwd8ea7pvkt","at":"2026-12-20T23:36","type":"feed","by":"אמא","method":"bottle","ml":30,"milk":"formula"}
+  {"id":"mxwd8ea7pvkt","at":"2026-12-20T23:36","type":"feed","by":"אמא","method":"bottle","ml":30,"milk":"formula"},
+  {"id":"mxwd8k7zu4f7","at":"2026-12-20T23:36","by":"אמא","type":"burp"}
 ]
 }
