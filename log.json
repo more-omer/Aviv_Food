@@ -7,6 +7,7 @@
 "events": [
   {"id":"mxw3nv9ekd8u","at":"2026-12-20T19:08","by":"דוד עומר","type":"spit","size":"small"},
   {"id":"mxw3okcjqk63","at":"2026-12-20T19:08","type":"note","by":"דוד עומר","note":"נודר נדר בדיקה בדיקה נודר נדר"},
-  {"id":"mxw3p1feh7eo","at":"2026-12-20T19:08","type":"feed","by":"דוד עומר","method":"bottle","ml":60,"milk":"formula","note":"בדיקה"}
+  {"id":"mxw3p1feh7eo","at":"2026-12-20T19:08","type":"feed","by":"דוד עומר","method":"bottle","ml":60,"milk":"formula","note":"בדיקה"},
+  {"id":"mxw434jxu9tb","at":"2026-12-20T19:20","by":"דוד עומר","type":"diaper","poop":true}
 ]
 }
