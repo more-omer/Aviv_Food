@@ -142,6 +142,11 @@
     if (res.status === 404) return { data: emptyData(), sha: null, missing: true };
     if (!res.ok) {
       if (!state.token && (res.status === 403 || res.status === 429)) return loadRaw(); // מגבלת קריאות לצופים
+      if (state.token && res.status === 401) {
+        // הטוקן השמור כבר לא עובד (נמחק, נוצר מחדש או פג תוקפו). ממשיכים להציג את הנתונים בלי טוקן.
+        if (!state.tokenWarned) { state.tokenWarned = true; toast("הטוקן בטלפון הזה כבר לא עובד 😕 אפשר לצפות, ולעדכון צריך טוקן או קישור הצטרפות חדש"); }
+        return loadRaw();
+      }
       throw new Error(`GitHub ${res.status}`);
     }
     const json = await res.json();
