@@ -233,7 +233,8 @@
           return;
         } catch (e) {
           if (e.status === 409 || e.status === 422) { await new Promise((r) => setTimeout(r, 400 + Math.random() * 600)); continue; }
-          if (e.status === 401 || e.status === 403) throw new Error("אין אפשרות לשמור כרגע 😕 בקשו מההורים קישור הצטרפות חדש");
+          if (e.status === 401) throw new Error("הטוקן לא תקין או שפג תוקפו 😕 צרו טוקן חדש (או בקשו מההורים קישור הצטרפות חדש)");
+          if (e.status === 403) throw new Error("לטוקן אין הרשאת כתיבה 😕 ב-GitHub צריך לתת לו Contents: Read and write (או לבקש מההורים קישור הצטרפות חדש)");
           throw e;
         }
       }
@@ -884,6 +885,8 @@
     if (!res.ok) throw new Error("הקישור או הטוקן כבר לא עובדים 😕 בקשו מההורים קישור חדש.");
     const repo = await res.json();
     if (repo.permissions && !repo.permissions.push) throw new Error("לטוקן אין הרשאת כתיבה (Contents: Read and write).");
+    // בטוקן Fine-grained, השדה permissions משקף את ההרשאות של המשתמש ולא של הטוקן,
+    // אז הרשאת Contents לקריאה בלבד מתגלה רק בשמירה הראשונה (שגיאה 403).
   }
 
   async function saveSettings(ev) {
