@@ -11,6 +11,7 @@
   {"id":"mxw434jxu9tb","at":"2026-12-20T19:20","by":"דוד עומר","type":"diaper","poop":true},
   {"id":"mxw9u504g83q","at":"2026-12-20T21:45","type":"diaper","by":"אמא","pee":true,"poop":true},
   {"id":"mxw9sgo72q4v","at":"2026-12-20T21:51","type":"feed","by":"אבא","method":"bottle","ml":60,"milk":"formula"},
-  {"id":"mxwazfacalw8","at":"2026-12-20T22:33","by":"אבא","type":"burp"}
+  {"id":"mxwazfacalw8","at":"2026-12-20T22:33","by":"אבא","type":"burp"},
+  {"id":"mxwazqfd7ru6","at":"2026-12-20T22:33","type":"feed","by":"אבא","method":"bottle","ml":30,"milk":"formula"}
 ]
 }
