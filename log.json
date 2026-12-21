@@ -18,6 +18,7 @@
   {"id":"mxweinhy6o2o","at":"2026-12-21T00:12","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"mxwg1jtudwte","at":"2026-12-21T00:20","type":"diaper","by":"אבא","pee":true},
   {"id":"mxwg0md5rlm3","at":"2026-12-21T00:54","type":"feed","by":"אבא","method":"bottle","ml":30,"milk":"formula"},
-  {"id":"mxwg2bel8bdq","at":"2026-12-21T00:55","type":"sleep","by":"אבא","state":"asleep"}
+  {"id":"mxwg2bel8bdq","at":"2026-12-21T00:55","type":"sleep","by":"אבא","state":"asleep"},
+  {"id":"mxwqhpq4wzp9","at":"2026-12-21T05:47","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula"}
 ]
 }
