@@ -77,6 +77,7 @@
   {"id":"mxyxav6jdl27","at":"2026-12-22T18:33","by":"אבא","type":"sleep","state":"awake"},
   {"id":"mxyym57wkhn8","at":"2026-12-22T19:10","type":"feed","by":"אבא","method":"bottle","ml":90,"milk":"formula"},
   {"id":"mxyzuxq5bims","at":"2026-12-22T19:45","by":"אבא","type":"burp"},
-  {"id":"mxz1xmz9w3qj","at":"2026-12-22T20:30","type":"sleep","by":"אבא","state":"asleep"}
+  {"id":"mxz1xmz9w3qj","at":"2026-12-22T20:30","type":"sleep","by":"אבא","state":"asleep"},
+  {"id":"mxz8hjd47uz2","at":"2026-12-22T23:46","by":"אבא","type":"diaper","pee":true,"poop":true}
 ]
 }
