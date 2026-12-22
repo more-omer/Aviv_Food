@@ -69,9 +69,9 @@
   {"id":"mxylmfkfjmi4","at":"2026-12-22T13:06","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"mxyox4ai601p","at":"2026-12-22T14:00","type":"sleep","by":"אמא","state":"awake"},
   {"id":"mxyoxg096y2p","at":"2026-12-22T14:39","by":"אמא","type":"diaper","pee":true,"poop":true},
+  {"id":"mxyvghizq2b8","at":"2026-12-22T15:00","type":"sleep","by":"אמא","state":"awake"},
   {"id":"mxyq0j9pk94t","at":"2026-12-22T15:09","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"mxyqvv5o0kyl","at":"2026-12-22T15:33","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula","note":"סיום 15:50"},
-  {"id":"mxytybmdwywr","at":"2026-12-22T16:59","by":"אבא","type":"diaper","pee":true,"poop":true},
-  {"id":"mxyvghizq2b8","at":"2026-12-22T17:41","by":"אמא","type":"sleep","state":"awake"}
+  {"id":"mxytybmdwywr","at":"2026-12-22T16:59","by":"אבא","type":"diaper","pee":true,"poop":true}
 ]
 }
