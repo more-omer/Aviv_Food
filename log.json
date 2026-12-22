@@ -68,6 +68,7 @@
   {"id":"mxykoigebyet","at":"2026-12-22T12:40","by":"אמא","type":"sleep","state":"awake"},
   {"id":"mxylmfkfjmi4","at":"2026-12-22T13:06","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"mxyox4ai601p","at":"2026-12-22T14:00","type":"sleep","by":"אמא","state":"awake"},
-  {"id":"mxyoxg096y2p","at":"2026-12-22T14:39","by":"אמא","type":"diaper","pee":true,"poop":true}
+  {"id":"mxyoxg096y2p","at":"2026-12-22T14:39","by":"אמא","type":"diaper","pee":true,"poop":true},
+  {"id":"mxyq0j9pk94t","at":"2026-12-22T15:09","by":"אמא","type":"sleep","state":"asleep"}
 ]
 }
