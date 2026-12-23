@@ -103,6 +103,7 @@
   {"id":"my05na9bgyqx","at":"2026-12-23T15:14","by":"אמא","type":"burp"},
   {"id":"my08jy3itwj9","at":"2026-12-23T16:05","type":"diaper","by":"אמא","pee":true,"poop":true},
   {"id":"my08jfh5m2lt","at":"2026-12-23T16:20","type":"sleep","by":"אמא","state":"asleep"},
-  {"id":"my08seauxtaf","at":"2026-12-23T16:42","by":"אמא","type":"sleep","state":"awake"}
+  {"id":"my08seauxtaf","at":"2026-12-23T16:42","by":"אמא","type":"sleep","state":"awake"},
+  {"id":"my08umzfg4qo","at":"2026-12-23T16:44","by":"אמא","type":"sleep","state":"asleep"}
 ]
 }
