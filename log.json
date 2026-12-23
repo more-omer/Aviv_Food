@@ -100,6 +100,7 @@
   {"id":"my03esrcfvii","at":"2026-12-23T14:12","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"my04ze4svmmt","at":"2026-12-23T14:56","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula","note":"סיים ב15:10"},
   {"id":"my04zirzhuv7","at":"2026-12-23T14:56","by":"אמא","type":"sleep","state":"awake"},
-  {"id":"my05na9bgyqx","at":"2026-12-23T15:14","by":"אמא","type":"burp"}
+  {"id":"my05na9bgyqx","at":"2026-12-23T15:14","by":"אמא","type":"burp"},
+  {"id":"my08jfh5m2lt","at":"2026-12-23T16:35","by":"אמא","type":"sleep","state":"asleep"}
 ]
 }
