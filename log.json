@@ -131,7 +131,6 @@
   {"id":"my1d5arvo6rz","at":"2026-12-24T11:32","type":"feed","by":"אמא","method":"bottle","ml":80,"milk":"formula","note":"סיים 11:50"},
   {"id":"my1e059xkpip","at":"2026-12-24T11:56","by":"אמא","type":"burp"},
   {"id":"my1kc0xrmrqx","at":"2026-12-24T14:53","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula"},
-  {"id":"my1p7mw3rwsr","at":"2026-12-24T16:10","type":"sleep","by":"אמא","state":"asleep"},
-  {"id":"my1p8cfp64gc","at":"2026-12-24T17:10","by":"אמא","type":"diaper","poop":true}
+  {"id":"my1p7mw3rwsr","at":"2026-12-24T16:10","type":"sleep","by":"אמא","state":"asleep"}
 ]
 }
