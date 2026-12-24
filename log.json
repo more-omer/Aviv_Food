@@ -136,6 +136,6 @@
   {"id":"my1rxzp1l1z7","at":"2026-12-24T18:10","type":"sleep","by":"אמא","state":"awake"},
   {"id":"my1rxwwx1nyn","at":"2026-12-24T18:26","type":"feed","by":"אבא","method":"bottle","ml":115,"milk":"formula","note":"סיום 18:50"},
   {"id":"my1tcf40mymb","at":"2026-12-24T18:52","type":"sleep","by":"אבא","state":"asleep"},
-  {"id":"my1yby6be373","at":"2026-12-24T21:25","by":"אבא","type":"sleep","state":"awake"}
+  {"id":"my1yby6be373","at":"2026-12-24T21:20","type":"sleep","by":"אבא","state":"awake"}
 ]
 }
