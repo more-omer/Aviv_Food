@@ -122,6 +122,7 @@
   {"id":"my10y65g25v9","at":"2026-12-24T05:24","type":"sleep","by":"אמא","state":"awake"},
   {"id":"my104fb29iet","at":"2026-12-24T05:27","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula","note":"סיים 5:45"},
   {"id":"my1172gpksy9","at":"2026-12-24T05:58","by":"אמא","type":"diaper","pee":true},
-  {"id":"my1174mmkjvk","at":"2026-12-24T05:58","by":"אמא","type":"burp"}
+  {"id":"my1174mmkjvk","at":"2026-12-24T05:58","by":"אמא","type":"burp"},
+  {"id":"my11tfujwf6m","at":"2026-12-24T06:15","by":"אמא","type":"sleep","state":"asleep"}
 ]
 }
