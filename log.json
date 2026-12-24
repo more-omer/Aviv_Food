@@ -143,6 +143,6 @@
   {"id":"my23dyy6il14","at":"2026-12-24T23:47","type":"med","by":"אמא","what":"ויטמין D"},
   {"id":"my23lr1gksyc","at":"2026-12-24T23:53","type":"feed","by":"אבא","method":"bottle","ml":90,"milk":"formula","note":"סיום 00:10"},
   {"id":"my24ukebxfof","at":"2026-12-25T00:10","type":"sleep","by":"אבא","state":"asleep"},
-  {"id":"my25o97yea16","at":"2026-12-25T00:51","by":"אבא","type":"sleep","state":"awake"}
+  {"id":"my25o97yea16","at":"2026-12-25T00:40","type":"sleep","by":"אבא","state":"awake"}
 ]
 }
