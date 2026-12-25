@@ -153,6 +153,7 @@
   {"id":"my2w6ivqhxxa","at":"2026-12-25T09:50","type":"sleep","by":"אמא","state":"awake"},
   {"id":"my2pkcsnhcgd","at":"2026-12-25T10:07","type":"feed","by":"אבא","method":"bottle","ml":90,"milk":"formula","note":"סיום 10:25"},
   {"id":"my2qgsm6z2we","at":"2026-12-25T10:33","by":"אבא","type":"diaper","pee":true},
-  {"id":"my2w830xgl8j","at":"2026-12-25T13:12","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula","note":"סיים 13:34"}
+  {"id":"my2w830xgl8j","at":"2026-12-25T13:12","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula","note":"סיים 13:34"},
+  {"id":"my2x5bxzuvo2","at":"2026-12-25T13:40","by":"אמא","type":"burp"}
 ]
 }
