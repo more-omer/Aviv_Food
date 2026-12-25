@@ -150,7 +150,7 @@
   {"id":"my2hlzdofd04","at":"2026-12-25T06:25","type":"feed","by":"אמא","method":"bottle","ml":100,"milk":"formula","note":"סיים 6:45"},
   {"id":"my2illdgkqz8","at":"2026-12-25T06:53","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"my2iqfqqozug","at":"2026-12-25T06:56","by":"אמא","type":"spit","size":"small"},
-  {"id":"my2pkcsnhcgd","at":"2026-12-25T10:07","type":"feed","by":"אבא","method":"bottle","ml":90,"milk":"formula"},
+  {"id":"my2pkcsnhcgd","at":"2026-12-25T10:07","type":"feed","by":"אבא","method":"bottle","ml":90,"milk":"formula","note":"סיום 10:25"},
   {"id":"my2qgsm6z2we","at":"2026-12-25T10:33","by":"אבא","type":"diaper","pee":true}
 ]
 }
