@@ -393,3 +393,15 @@ a { color: var(--accent); }
 .pdot.lg-pee { background: #38a8e8; }
 .pdot.lg-poop { background: #a0703c; }
 #sumNote:empty { display: none; }
+
+/* שלושה כפתורים בכותרת: מקום לכולם גם בטלפון צר */
+.top h1, .top .sub { white-space: nowrap; }
+@media (max-width: 440px) {
+  .top { padding-inline: 14px; }
+  .title { gap: 8px; }
+  .logo { font-size: 1.7rem; padding: 3px 6px; }
+  .top h1 { font-size: 1.2rem; }
+  .top-btns { gap: 6px; }
+  .icon-btn { width: 40px; height: 40px; font-size: 1.1rem; }
+  .top .sub { font-size: .72rem; }
+}

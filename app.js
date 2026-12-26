@@ -741,7 +741,9 @@
     const S = weekSummary();
     const rec = currentRec();
     const name = state.data.profile.name || "התינוק";
-    const days = (S.end - S.start) / DAY_MS;
+    // אם התחילו לרשום רק באמצע השבוע, הממוצע הוא לפי הזמן שנרשם ולא לפי 7 ימים
+    const firstAt = S.list.length ? atToDate(state.data.events[0].at) : S.start;
+    const days = Math.max(1, (S.end - Math.max(S.start, firstAt)) / DAY_MS);
     $("#sumRange").textContent = `מ-${dm(S.start)} בשעה ${hm(S.start)} ועד עכשיו (${dm(S.end)}, ${hm(S.end)})`;
 
     if (!S.list.length) {
