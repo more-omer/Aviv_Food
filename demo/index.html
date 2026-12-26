@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>שביל החלב · הדמיה</title>
+  <meta name="claude:search" content="הדמיה של שביל החלב, אפליקציה בעברית למעקב אחרי תינוק: האכלות, חיתולים, שינה ובדיקות בטיפת חלב. ההורה כותב שם וגיל ומקבל שבוע של נתונים מומצאים לנסות. מסך נייד סגול עם כפתורים גדולים וגרפים.">
+  <meta name="theme-color" content="#7c6cf0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div class="demo-bar" role="note">
+    <span><b>הדמיה</b> · הנתונים מומצאים ונשארים רק בטלפון הזה</span>
+    <button type="button" id="demoAgain">התחלה מחדש</button>
+  </div>
+  <header class="top">
+    <div class="title">
+      <span class="logo">🍼</span>
+      <div>
+        <h1>שביל החלב <span class="stars">✨</span></h1>
+        <p class="tagline">המעקב של <span id="childName">אביב</span></p>
+        <p class="sub" id="syncStatus">טוען…</p>
+      </div>
+    </div>
+    <div class="top-btns">
+      <button class="icon-btn" id="summaryBtn" title="הסיכום השבועי" aria-label="הסיכום השבועי" aria-pressed="false">📅</button>
+      <button class="icon-btn" id="themeBtn" title="מצב לילה" aria-label="מצב לילה">🌙</button>
+      <button class="icon-btn" id="settingsBtn" title="הגדרות" aria-label="הגדרות">⚙️</button>
+    </div>
+  </header>
+
+  <!-- מצב נוכחי: האכלה אחרונה, חיתול אחרון, שינה -->
+  <section class="status" id="statusCards" aria-live="polite"></section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="day" role="tab">📋 יומן</button>
+    <button class="tab" data-view="charts" role="tab">📊 גרפים</button>
+    <button class="tab" data-view="growth" role="tab">📏 טיפת חלב</button>
+  </nav>
+
+  <main>
+    <!-- יומן -->
+    <section id="view-day" class="view active">
+      <button class="start-edit hidden" id="startEdit">
+        <span class="se-emoji">✏️</span>
+        <span><b>רוצים לעדכן?</b><br><small>האכלה, חיתול, גרעפס… לחצו כאן</small></span>
+      </button>
+
+      <div class="quick hidden" id="quickAdd">
+        <button data-quick="feed" class="q-feed"><span>🍼</span>האכלה</button>
+        <button data-quick="burp"><span>😮‍💨</span>גרעפס</button>
+        <button data-quick="pee"><span>💧</span>פיפי</button>
+        <button data-quick="poop"><span>💩</span>קקי</button>
+        <button data-quick="both"><span>💧💩</span>שניהם</button>
+        <button data-quick="spit"><span>🤮</span>פליטה</button>
+        <button data-quick="sleep" id="sleepQuick"><span>😴</span>נרדם</button>
+        <button data-quick="more"><span>➕</span>עוד…</button>
+      </div>
+
+      <div class="day-nav">
+        <button class="nav-btn" id="prevDay" aria-label="יום קודם">›</button>
+        <div class="day-label">
+          <div id="dayTitle" class="day-title"></div>
+          <input type="date" id="dayPicker" aria-label="בחירת תאריך">
+        </div>
+        <button class="nav-btn" id="nextDay" aria-label="יום הבא">‹</button>
+      </div>
+
+      <div class="card" id="dayCard">
+        <div id="dayTotals"></div>
+        <div id="dayChart" class="chart"></div>
+        <div id="parentLegend" class="legend"></div>
+      </div>
+
+      <div id="dayEntries" class="entries"></div>
+    </section>
+
+    <!-- גרפים -->
+    <section id="view-charts" class="view">
+      <div class="card">
+        <h2 id="weekTitle">🍼 כמה אכל בכל יום</h2>
+        <p class="muted small">כל קוביה היא האכלה אחת, והגובה שלה הוא כמה מ״ל. המספר למעלה הוא הסך היומי. האזור הירוק הוא הכמות המומלצת ליממה. לחיצה על יום פותחת אותו ביומן.</p>
+        <div id="weekChart" class="chart"></div>
+        <div id="weekLegend" class="legend"></div>
+      </div>
+      <div class="card">
+        <h2>🧷 חיתולים ופליטות</h2>
+        <div id="weekTable" class="table-wrap"></div>
+      </div>
+      <div class="card">
+        <h2>👪 מי עדכן השבוע</h2>
+        <div id="parentShare"></div>
+      </div>
+    </section>
+
+    <!-- הסיכום השבועי (נפתח מכפתור הלוח שנה למעלה) -->
+    <section id="view-summary" class="view">
+      <div class="card sum-head">
+        <div class="card-head">
+          <h2>📅 הסיכום השבועי</h2>
+          <button type="button" class="btn ghost small-btn" id="summaryClose">חזרה ליומן</button>
+        </div>
+        <p class="muted small" id="sumRange"></p>
+        <p class="sum-lead" id="sumLead"></p>
+      </div>
+      <div class="card">
+        <h2>🍼 אכילה</h2>
+        <div id="sumFeed"></div>
+      </div>
+      <div class="card">
+        <h2>🕰️ איך נראה כל יום</h2>
+        <p class="muted small">שורה לכל יום. הפס הסגול הוא שינה, העיגולים הם האכלות, והנקודות למטה הן חיתולים. לחיצה על יום פותחת אותו ביומן.</p>
+        <div id="sumTimeline" class="chart"></div>
+        <div class="legend">
+          <span><i class="pdot lg-sleep"></i>שינה</span><span><i class="pdot lg-feed"></i>האכלה</span>
+          <span><i class="pdot lg-pee"></i>פיפי</span><span><i class="pdot lg-poop"></i>קקי</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>😴 שינה</h2>
+        <div id="sumSleep"></div>
+      </div>
+      <div class="card">
+        <h2>🧷 חיתולים</h2>
+        <div id="sumDiaper"></div>
+      </div>
+      <div class="card hidden" id="sumMedCard">
+        <h2>💊 ויטמינים ותרופות</h2>
+        <div id="sumMed"></div>
+      </div>
+      <p class="muted small center" id="sumNote"></p>
+    </section>
+
+    <!-- טיפת חלב -->
+    <section id="view-growth" class="view">
+      <div class="card" id="profileCard"></div>
+
+      <div class="card">
+        <h2>💡 כמה מומלץ לתת?</h2>
+        <div class="row">
+          <label>גיל (בשבועות)<input type="number" id="recAge" min="0" max="104" step="0.5" inputmode="decimal"></label>
+          <label>משקל (ק״ג)<input type="number" id="recWeight" min="1" max="20" step="0.01" inputmode="decimal"></label>
+        </div>
+        <div id="recResult"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>📈 גדילה</h2>
+          <div class="pills small" id="growthMetric">
+            <button type="button" data-value="weight" class="on">משקל</button>
+            <button type="button" data-value="height">גובה</button>
+            <button type="button" data-value="head">היקף ראש</button>
+          </div>
+        </div>
+        <div id="growthChart" class="chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🩺 בדיקות</h2>
+          <button class="btn primary hidden" id="addCheckupBtn">＋ בדיקה חדשה</button>
+        </div>
+        <div id="checkupList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tip" class="tip" role="tooltip"></div>
+
+  <!-- אירוע: הוספה ועריכה -->
+  <dialog id="eventDialog">
+    <form id="eventForm" method="dialog" novalidate>
+      <h2 id="eventTitle">אירוע חדש</h2>
+
+      <fieldset id="typeField">
+        <legend>מה קרה?</legend>
+        <div class="pills" data-name="type"></div>
+      </fieldset>
+
+      <div class="row">
+        <label>תאריך<input type="date" name="date" required></label>
+        <label>שעה<input type="time" name="time" required></label>
+      </div>
+
+      <div class="sect" data-for="feed">
+        <div class="pills" data-name="method">
+          <button type="button" data-value="bottle">🍼 בקבוק</button>
+          <button type="button" data-value="breast">🤱 הנקה</button>
+        </div>
+        <div class="sub-sect" data-method="bottle">
+          <div class="pills" data-name="milk">
+            <button type="button" data-value="formula">תמ״ל</button>
+            <button type="button" data-value="breastmilk">חלב אם</button>
+          </div>
+          <div class="stepper">
+            <button type="button" data-step="-10" aria-label="פחות 10">−</button>
+            <div class="ml"><input type="number" name="ml" min="0" max="400" step="any" inputmode="numeric"><span>מ״ל</span></div>
+            <button type="button" data-step="10" aria-label="עוד 10">+</button>
+          </div>
+          <div class="chips-row" id="mlChips"></div>
+          <p class="muted small" id="mlHint"></p>
+        </div>
+        <div class="sub-sect" data-method="breast">
+          <div class="pills" data-name="side">
+            <button type="button" data-value="R">ימין</button>
+            <button type="button" data-value="L">שמאל</button>
+            <button type="button" data-value="both">שני הצדדים</button>
+          </div>
+          <label>כמה דקות?<input type="number" name="minutes" min="0" max="120" inputmode="numeric"></label>
+        </div>
+      </div>
+
+      <div class="sect" data-for="diaper">
+        <div class="pills multi" data-name="diaper">
+          <button type="button" data-value="pee">💧 פיפי</button>
+          <button type="button" data-value="poop">💩 קקי</button>
+        </div>
+      </div>
+
+      <div class="sect" data-for="spit">
+        <div class="pills" data-name="size">
+          <button type="button" data-value="small">קטנה</button>
+          <button type="button" data-value="big">גדולה</button>
+        </div>
+      </div>
+
+      <div class="sect" data-for="sleep">
+        <div class="pills" data-name="sleep">
+          <button type="button" data-value="asleep">😴 נרדם</button>
+          <button type="button" data-value="awake">☀️ התעורר</button>
+        </div>
+      </div>
+
+      <div class="sect" data-for="med">
+        <label id="medLabel">מה קיבל?<input type="text" name="what" list="medList" placeholder="ויטמין D"></label>
+        <datalist id="medList">
+          <option value="ויטמין D"><option value="ברזל"><option value="אקמול"><option value="נורופן">
+        </datalist>
+      </div>
+
+      <div class="sect" data-for="temp">
+        <label>חום (°C)<input type="number" name="temp" min="34" max="43" step="0.1" inputmode="decimal"></label>
+      </div>
+
+      <label>הערה<textarea name="note" rows="2" placeholder="אופציונלי"></textarea></label>
+
+      <fieldset>
+        <legend>מי מעדכן?</legend>
+        <div class="pills" data-name="by"></div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn danger hidden" id="deleteBtn">🗑️ מחיקה</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>ביטול</button>
+        <button type="submit" class="btn primary" id="saveBtn">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- בדיקה בטיפת חלב -->
+  <dialog id="checkupDialog">
+    <form id="checkupForm" method="dialog" novalidate>
+      <h2 id="checkupTitle">בדיקה בטיפת חלב</h2>
+      <label>תאריך<input type="date" name="date" required></label>
+      <div class="row">
+        <label>משקל (ק״ג)<input type="number" name="weight" min="1" max="25" step="0.001" inputmode="decimal" placeholder="4.250"></label>
+        <label>גובה (ס״מ)<input type="number" name="height" min="30" max="110" step="0.1" inputmode="decimal" placeholder="54"></label>
+      </div>
+      <label>היקף ראש (ס״מ)<input type="number" name="head" min="25" max="55" step="0.1" inputmode="decimal" placeholder="37"></label>
+      <label>הערות / המלצות<textarea name="note" rows="3" placeholder="מה אמרה האחות, חיסונים, המלצות…"></textarea></label>
+      <div class="actions">
+        <button type="button" class="btn danger hidden" id="deleteCheckupBtn">🗑️ מחיקה</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>ביטול</button>
+        <button type="submit" class="btn primary">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- הגדרות -->
+  <dialog id="settingsDialog">
+    <form id="settingsForm" method="dialog">
+      <h2>⚙️ הגדרות</h2>
+
+
+      <div class="hidden" id="whoSect">
+        <h3>מי אני? (בטלפון הזה)</h3>
+        <div class="pills big" data-name="me"></div>
+      </div>
+
+      <div class="hidden" id="inviteSect">
+        <h3>📲 צירוף בן משפחה (סבא, סבתא…)</h3>
+        <p class="muted">בגרסה המלאה שולחים לסבתא קישור בוואטסאפ. היא לוחצת, בוחרת מי היא, ומיד רואה ומעדכנת. בלי הרשמה ובלי סיסמה.</p>
+        <div class="actions">
+          <button type="button" class="btn whatsapp" id="inviteDemo">שליחה בוואטסאפ</button>
+        </div>
+      </div>
+
+      <div class="hidden" id="profileSect">
+        <h3>👶 פרטי התינוק</h3>
+        <div class="row">
+          <label>שם<input type="text" name="name"></label>
+          <label>תאריך לידה<input type="date" name="birthDate"></label>
+        </div>
+        <label>בן או בת?<select name="girl"><option value="0">בן</option><option value="1">בת</option></select></label>
+        <h3>👪 מי במשפחה מעדכן</h3>
+        <div class="row">
+          <label><span><i class="pdot p1"></i>1</span><input type="text" name="parent0" placeholder="אמא"></label>
+          <label><span><i class="pdot p2"></i>2</span><input type="text" name="parent1" placeholder="אבא"></label>
+        </div>
+        <div class="row">
+          <label><span><i class="pdot p3"></i>3</span><input type="text" name="parent2" placeholder="סבתא"></label>
+          <label><span><i class="pdot p4"></i>4</span><input type="text" name="parent3" placeholder="סבא"></label>
+        </div>
+      </div>
+
+      <div class="demo-reset">
+        <h3>🔄 ההדמיה</h3>
+        <p class="muted">כל מה שרואים כאן מומצא, ושום דבר לא נשלח לשרת. אפשר להתחיל מחדש עם שם אחר.</p>
+        <button type="button" class="btn danger" id="resetDemo">התחלה מחדש</button>
+      </div>
+
+      <p id="settingsMsg" class="msg"></p>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>סגירה</button>
+        <button type="submit" class="btn primary" id="settingsSave">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ברוכים הבאים (אחרי לחיצה על קישור הצטרפות) -->
+  <dialog id="joinDialog">
+    <form id="joinForm" method="dialog">
+      <div class="big-emoji">👋</div>
+      <h2 class="center">ברוכים הבאים!</h2>
+      <p class="center big-text">מי אתם?</p>
+      <div class="who-grid" id="joinWho"></div>
+      <label>מישהו אחר? כתבו את השם<input type="text" name="other" placeholder="למשל: דודה רותי"></label>
+      <p id="joinMsg" class="msg"></p>
+      <button type="submit" class="btn primary wide" id="joinSave">זה אני ✔️</button>
+    </form>
+  </dialog>
+
+  <!-- כניסה להדמיה -->
+  <dialog id="welcomeDialog" class="welcome">
+    <form id="welcomeForm" method="dialog" novalidate>
+      <div class="w-hero">
+        <div class="w-logo">🍼<span>✨</span></div>
+        <h1>שביל החלב</h1>
+        <p class="w-slogan">עונה על הצרכים של ההורים,<br>על הצרכים של הילד.</p>
+      </div>
+      <p class="w-demo"><b>זו הדמיה.</b> נמלא לכם שבוע של נתונים מומצאים כדי שתוכלו לשחק. שום דבר שתכתבו כאן לא נשלח לשום מקום.</p>
+      <label>איך קוראים לתינוק?<input type="text" name="kid" id="wKid" maxlength="20" autocomplete="off" placeholder="אפשר גם שם בדוי"></label>
+      <fieldset>
+        <legend>בן או בת?</legend>
+        <div class="pills" data-name="wGirl">
+          <button type="button" data-value="0">👦 בן</button>
+          <button type="button" data-value="1">👧 בת</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>באיזה גיל?</legend>
+        <div class="pills" data-name="wAge">
+          <button type="button" data-value="14">שבועיים</button>
+          <button type="button" data-value="30">חודש</button>
+          <button type="button" data-value="61">חודשיים</button>
+          <button type="button" data-value="91">3 חודשים</button>
+          <button type="button" data-value="152">5 חודשים</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>ומי אתם?</legend>
+        <div class="pills" data-name="wMe">
+          <button type="button" data-value="אמא">אמא</button>
+          <button type="button" data-value="אבא">אבא</button>
+        </div>
+      </fieldset>
+      <p id="welcomeMsg" class="msg"></p>
+      <button type="submit" class="btn primary wide">כניסה ✨</button>
+      <p class="muted small center">בגרסה המלאה: נכנסים עם מייל, בלי כרטיס אשראי, וכל המשפחה רואה את אותו יומן.</p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"><span id="toastText"></span><button type="button" id="toastAction" class="hidden"></button></div>
+
+  <script src="config.js"></script>
+  <script src="recommend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
