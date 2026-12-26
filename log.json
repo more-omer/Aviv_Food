@@ -204,6 +204,6 @@
   {"id":"my4t6g5b2m2q","at":"2026-12-26T21:04","type":"sleep","by":"אמא","state":"asleep"},
   {"id":"my4ybzco5ssf","at":"2026-12-26T23:49","by":"אבא","type":"sleep","state":"awake"},
   {"id":"my4yc4sc1ucl","at":"2026-12-26T23:49","by":"אבא","type":"diaper","pee":true},
-  {"id":"my4ye7vkml7b","at":"2026-12-26T23:50","type":"med","by":"אמא"}
+  {"id":"my4ye7vkml7b","at":"2026-12-26T23:50","type":"med","by":"אמא","what":"ויטמין D"}
 ]
 }
