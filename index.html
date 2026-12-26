@@ -22,6 +22,7 @@
       </div>
     </div>
     <div class="top-btns">
+      <button class="icon-btn" id="summaryBtn" title="הסיכום השבועי" aria-label="הסיכום השבועי" aria-pressed="false">📅</button>
       <button class="icon-btn" id="themeBtn" title="מצב לילה" aria-label="מצב לילה">🌙</button>
       <button class="icon-btn" id="settingsBtn" title="הגדרות" aria-label="הגדרות">⚙️</button>
     </div>
@@ -89,6 +90,44 @@
         <h2>👪 מי עדכן השבוע</h2>
         <div id="parentShare"></div>
       </div>
+    </section>
+
+    <!-- הסיכום השבועי (נפתח מכפתור הלוח שנה למעלה) -->
+    <section id="view-summary" class="view">
+      <div class="card sum-head">
+        <div class="card-head">
+          <h2>📅 הסיכום השבועי</h2>
+          <button type="button" class="btn ghost small-btn" id="summaryClose">חזרה ליומן</button>
+        </div>
+        <p class="muted small" id="sumRange"></p>
+        <p class="sum-lead" id="sumLead"></p>
+      </div>
+      <div class="card">
+        <h2>🍼 אכילה</h2>
+        <div id="sumFeed"></div>
+      </div>
+      <div class="card">
+        <h2>🕰️ איך נראה כל יום</h2>
+        <p class="muted small">שורה לכל יום. הפס הסגול הוא שינה, העיגולים הם האכלות, והנקודות למטה הן חיתולים. לחיצה על יום פותחת אותו ביומן.</p>
+        <div id="sumTimeline" class="chart"></div>
+        <div class="legend">
+          <span><i class="pdot lg-sleep"></i>שינה</span><span><i class="pdot lg-feed"></i>האכלה</span>
+          <span><i class="pdot lg-pee"></i>פיפי</span><span><i class="pdot lg-poop"></i>קקי</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>😴 שינה</h2>
+        <div id="sumSleep"></div>
+      </div>
+      <div class="card">
+        <h2>🧷 חיתולים</h2>
+        <div id="sumDiaper"></div>
+      </div>
+      <div class="card hidden" id="sumMedCard">
+        <h2>💊 ויטמינים ותרופות</h2>
+        <div id="sumMed"></div>
+      </div>
+      <p class="muted small center" id="sumNote"></p>
     </section>
 
     <!-- טיפת חלב -->

@@ -325,6 +325,7 @@
     renderDay();
     renderCharts();
     renderGrowth();
+    if (state.view === "summary") renderSummary();
   }
 
   function renderStatusLine() {
@@ -627,6 +628,274 @@
     const p = Math.pow(10, Math.floor(Math.log10(raw || 1)));
     const n = raw / p;
     return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+  }
+
+  // ---------- הסיכום השבועי: 7 ימים אחורה מרגע הפתיחה ----------
+  const HOUR_MS = 3600000, DAY_MS = 24 * HOUR_MS;
+  const PART_OF_DAY = [["בלילה", 0, 6], ["בבוקר", 6, 12], ["בצהריים", 12, 18], ["בערב", 18, 24]];
+  const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const dm = (d) => `${d.getDate()}/${d.getMonth() + 1}`;
+  const hoursText = (ms) => duration(Math.round(ms / 60000));
+  // מעוגל לרבע שעה, לטקסט כמו "בערך כל 3 שעות"
+  function aboutHours(ms) {
+    const m = Math.round(ms / 60000 / 15) * 15;
+    if (m % 60) return duration(m);
+    return m === 60 ? "שעה" : m === 120 ? "שעתיים" : `${m / 60} שעות`;
+  }
+  const span = (a, b) => `\u2066${a}–${b}\u2069`;
+  function median(arr) {
+    if (!arr.length) return null;
+    const a = arr.slice().sort((x, y) => x - y), m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  function mostCommon(arr) {
+    const c = new Map();
+    arr.forEach((v) => c.set(v, (c.get(v) || 0) + 1));
+    let best = null, n = 0;
+    c.forEach((k, v) => { if (k > n) { best = v; n = k; } });
+    return best;
+  }
+  function partOfDay(d) { const h = d.getHours(); return PART_OF_DAY.find(([, a, b]) => h >= a && h < b)[0]; }
+  function hebList(items) { return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} ו${items[items.length - 1]}`; }
+
+  // זוגות של "נרדם" ← "התעורר". אם נרשם "נרדם" פעמיים ברצף, סופרים מהאחרון.
+  // שינה של יותר מ-14 שעות כנראה נשכח בה "התעורר", אז לא סופרים אותה.
+  function sleepSessions(end) {
+    const out = [];
+    let from = null;
+    state.data.events.forEach((e) => {
+      if (e.type !== "sleep") return;
+      const t = atToDate(e.at);
+      if (t > end) return;
+      if (e.state === "awake") {
+        if (from && t - from > 0 && t - from <= 14 * HOUR_MS) out.push({ s: from, e: t });
+        from = null;
+      } else from = t;
+    });
+    if (from && end - from <= 14 * HOUR_MS) out.push({ s: from, e: end, ongoing: true });
+    return out;
+  }
+
+  function weekSummary() {
+    const end = new Date();
+    const start = new Date(end.getTime() - 7 * DAY_MS);
+    const inWin = (e) => { const t = atToDate(e.at); return t >= start && t <= end; };
+    const list = state.data.events.filter(inWin);
+    const feeds = list.filter((e) => e.type === "feed");
+    const bottles = feeds.filter((e) => e.method !== "breast" && e.ml > 0);
+    const totalMl = bottles.reduce((s, e) => s + Number(e.ml), 0);
+    const gaps = [];
+    for (let i = 1; i < feeds.length; i++) {
+      const g = atToDate(feeds[i].at) - atToDate(feeds[i - 1].at);
+      if (g > 0 && g < 12 * HOUR_MS) gaps.push(g);
+    }
+    // ימים שכולם בתוך השבוע: בלי היום (עוד לא נגמר) ובלי היום שבו התחילו לרשום
+    const fullDays = [];
+    const firstDay = state.data.events.length ? state.data.events[0].at.slice(0, 10) : todayStr();
+    const from = addDays(dateToStr(start) > firstDay ? dateToStr(start) : firstDay, 1);
+    for (let d = from; d < todayStr(); d = addDays(d, 1)) {
+      const st = dayStats(d);
+      if (st.feeds.length) fullDays.push({ day: d, ml: st.ml, feeds: st.feeds.length });
+    }
+    const sleeps = sleepSessions(end)
+      .map((x) => ({ ...x, s: x.s < start ? start : x.s }))
+      .filter((x) => x.e > start && x.e - x.s > 0);
+    const sleepMs = sleeps.reduce((s, x) => s + (x.e - x.s), 0);
+    const longest = sleeps.reduce((b, x) => (!b || x.e - x.s > b.e - b.s ? x : b), null);
+    // באיזה חלק של היום הוא ישן הכי הרבה (לפי דקות שינה)
+    const sleepByPart = new Map(PART_OF_DAY.map(([n]) => [n, 0]));
+    sleeps.forEach((x) => {
+      for (let t = x.s.getTime(); t < x.e.getTime(); t += 15 * 60000) {
+        const n = partOfDay(new Date(t));
+        sleepByPart.set(n, sleepByPart.get(n) + 15);
+      }
+    });
+    const diapers = list.filter((e) => e.type === "diaper");
+    const poops = diapers.filter((e) => e.poop);
+    const meds = new Map();
+    list.filter((e) => e.type === "med").forEach((e) => {
+      const k = (e.what || "תרופה / ויטמין").trim();
+      if (!meds.has(k)) meds.set(k, new Set());
+      meds.get(k).add(e.at.slice(0, 10));
+    });
+    return {
+      start, end, list, feeds, bottles, totalMl, gaps, fullDays, sleeps, sleepMs, longest, sleepByPart,
+      diapers, pee: diapers.filter((e) => e.pee).length, poop: poops.length,
+      poopParts: poops.map((e) => partOfDay(atToDate(e.at))),
+      meds,
+      milk: {
+        formula: feeds.filter((e) => e.method !== "breast" && e.milk === "formula").length,
+        breastmilk: feeds.filter((e) => e.method !== "breast" && e.milk === "breastmilk").length,
+        breast: feeds.filter((e) => e.method === "breast").length
+      }
+    };
+  }
+
+  function renderSummary() {
+    const S = weekSummary();
+    const rec = currentRec();
+    const name = state.data.profile.name || "התינוק";
+    const days = (S.end - S.start) / DAY_MS;
+    $("#sumRange").textContent = `מ-${dm(S.start)} בשעה ${hm(S.start)} ועד עכשיו (${dm(S.end)}, ${hm(S.end)})`;
+
+    if (!S.list.length) {
+      $("#sumLead").textContent = `בשבוע האחרון לא נרשם כלום על ${name}.`;
+      ["#sumFeed", "#sumSleep", "#sumDiaper"].forEach((s) => { $(s).innerHTML = `<div class="empty small">אין נתונים</div>`; });
+      $("#sumTimeline").innerHTML = "";
+      $("#sumMedCard").classList.add("hidden");
+      $("#sumNote").textContent = "";
+      return;
+    }
+
+    // ---- אכילה ----
+    const typicalMl = mostCommon(S.bottles.map((e) => Math.round(e.ml / 10) * 10));
+    const gapMed = median(S.gaps);
+    const perDayMl = Math.round(S.totalMl / days);
+    const perDayFeeds = Math.round((S.feeds.length / days) * 10) / 10;
+    const milkParts = [];
+    if (S.milk.formula) milkParts.push(`${S.milk.formula} תמ״ל`);
+    if (S.milk.breastmilk) milkParts.push(`${S.milk.breastmilk} חלב אם בבקבוק`);
+    if (S.milk.breast) milkParts.push(`${S.milk.breast} הנקות`);
+    const onlyOne = milkParts.length === 1 && S.feeds.length > 1;
+    const milkText = !milkParts.length ? "" : onlyOne
+      ? (S.milk.formula ? "כולן תמ״ל" : S.milk.breastmilk ? "כולן חלב אם בבקבוק" : "כולן הנקה")
+      : hebList(milkParts);
+    const mls = S.fullDays.map((d) => d.ml);
+    const lo = mls.length ? Math.min(...mls) : null, hi = mls.length ? Math.max(...mls) : null;
+
+    const lead = [`${S.feeds.length} האכלות${milkText ? ` (${milkText})` : ""}`];
+    if (typicalMl) lead.push(`לרוב ${typicalMl} מ״ל`);
+    if (gapMed) lead.push(`בערך כל ${aboutHours(gapMed)}`);
+    let leadText = `ב-7 הימים האחרונים ${name} אכל ${lead.join(", ")}.`;
+    if (mls.length > 1) leadText += ` בימים המלאים הוא שתה בין ${rng(lo, hi)} מ״ל ביום.`;
+    if (S.sleepMs) leadText += ` נרשמו ${hoursText(S.sleepMs / days)} שינה ביום בממוצע.`;
+    if (S.diapers.length) leadText += ` ${S.pee} פיפי ו-${S.poop} קקי.`;
+    $("#sumLead").textContent = leadText;
+
+    const tile = (l, v, u, d) => `<div class="tile"><div class="tile-l">${l}</div><div class="tile-v">${v}${u ? `<small> ${u}</small>` : ""}</div>${d ? `<div class="tile-d">${d}</div>` : ""}</div>`;
+    let f = `<div class="tiles sum-tiles">
+      ${tile("האכלות", S.feeds.length, "", `${perDayFeeds} ביום בממוצע`)}
+      ${tile("סה״כ", S.totalMl, "מ״ל", `${perDayMl} מ״ל ביום בממוצע`)}
+      ${tile("כמות רגילה", typicalMl || "—", typicalMl ? "מ״ל" : "", "בהאכלה אחת")}
+      ${tile("זמן בין האכלות", gapMed ? aboutHours(gapMed) : "—", "", "בדרך כלל")}
+    </div>`;
+    if (mls.length) {
+      const maxMl = Math.max(...mls, rec ? rec.daily[1] : 0) * 1.08;
+      f += `<h3 class="sum-sub">כמה שתה בכל יום מלא</h3><div class="sum-bars">` + S.fullDays.map((d) => {
+        const dd = strToDate(d.day);
+        return `<div class="sb-row" data-day="${d.day}"><span class="sb-day">${DAY_SHORT[dd.getDay()]} ${dm(dd)}</span>
+          <span class="sb-track">${rec ? `<i class="sb-band" style="inset-inline-start:${(rec.daily[0] / maxMl) * 100}%;width:${((rec.daily[1] - rec.daily[0]) / maxMl) * 100}%"></i>` : ""}
+          <i class="sb-fill" style="width:${(d.ml / maxMl) * 100}%"></i></span><span class="sb-val">${d.ml} מ״ל · ${d.feeds} האכלות</span></div>`;
+      }).join("") + `</div>`;
+      if (rec) {
+        const avgFull = Math.round(mls.reduce((a, b) => a + b, 0) / mls.length);
+        const verdict = avgFull < rec.daily[0] ? "קצת פחות מההמלצה" : avgFull > rec.daily[1] ? "קצת יותר מההמלצה" : "בתוך הטווח המומלץ";
+        f += `<p class="muted small">בממוצע ${avgFull} מ״ל ביום מלא, ${verdict} (${rng(rec.daily[0], rec.daily[1])} מ״ל, האזור הירוק). ההמלצה כללית, וטיפת חלב קודמת.</p>`;
+      }
+    }
+    $("#sumFeed").innerHTML = f;
+
+    // ---- ציר זמן ----
+    $("#sumTimeline").innerHTML = timelineSvg(S);
+
+    // ---- שינה ----
+    if (S.sleeps.length) {
+      const parts = [...S.sleepByPart.entries()].sort((a, b) => b[1] - a[1]);
+      const night = S.sleeps.filter((x) => x.s.getHours() >= 18 || x.s.getHours() < 6);
+      const nightLong = night.filter((x) => x.e - x.s >= 2 * HOUR_MS);
+      const bedtime = median(nightLong.map((x) => { const m = x.s.getHours() * 60 + x.s.getMinutes(); return m < 12 * 60 ? m + 1440 : m; }));
+      let sl = `<div class="tiles sum-tiles">
+        ${tile("שינה ביום", hoursText(S.sleepMs / days), "", "בממוצע, לפי מה שנרשם")}
+        ${tile("פעמים שנרדם", S.sleeps.length, "", `${Math.round((S.sleeps.length / days) * 10) / 10} ביום`)}
+        ${tile("הכי ארוכה", hoursText(S.longest.e - S.longest.s), "", `${dm(S.longest.s)}, ${span(hm(S.longest.s), hm(S.longest.e))}`)}
+        ${tile("ישן בעיקר", parts[0][0], "", `${hoursText((parts[0][1] * 60000) / days)} ביום`)}
+      </div>`;
+      if (bedtime != null) {
+        const b = Math.round(bedtime) % 1440;
+        sl += `<p class="muted small">בלילות הוא נרדם לשינה ארוכה בדרך כלל בסביבות ${pad(Math.floor(b / 60))}:${pad(b % 60)}.</p>`;
+      }
+      sl += `<p class="muted small">הסיכום מבוסס על "נרדם" ו"התעורר" שנרשמו. שינה שלא נרשם לה "התעורר" לא נספרת.</p>`;
+      $("#sumSleep").innerHTML = sl;
+    } else {
+      $("#sumSleep").innerHTML = `<div class="empty small">לא נרשמה שינה השבוע. כדי לראות מתי הוא ישן, לוחצים על 😴 נרדם ו-☀️ התעורר ביומן.</div>`;
+    }
+
+    // ---- חיתולים ----
+    if (S.diapers.length) {
+      const pp = mostCommon(S.poopParts);
+      let dp = `<div class="tiles sum-tiles">
+        ${tile("💧 פיפי", S.pee, "", `${Math.round((S.pee / days) * 10) / 10} ביום`)}
+        ${tile("💩 קקי", S.poop, "", `${Math.round((S.poop / days) * 10) / 10} ביום`)}
+        ${tile("חיתולים", S.diapers.length, "", `${Math.round((S.diapers.length / days) * 10) / 10} ביום`)}
+        ${tile("קקי בדרך כלל", pp || "—", "", pp ? "לפי השעות שנרשמו" : "")}
+      </div>`;
+      const dCounts = PART_OF_DAY.map(([n]) => [n, S.diapers.filter((e) => partOfDay(atToDate(e.at)) === n).length]);
+      dp += `<p class="muted small">לפי שעות: ${dCounts.map(([n, c]) => `${n} ${c}`).join(" · ")}</p>`;
+      $("#sumDiaper").innerHTML = dp;
+    } else {
+      $("#sumDiaper").innerHTML = `<div class="empty small">לא נרשמו חיתולים השבוע</div>`;
+    }
+
+    // ---- ויטמינים ----
+    $("#sumMedCard").classList.toggle("hidden", !S.meds.size);
+    if (S.meds.size) {
+      const today = todayStr();
+      $("#sumMed").innerHTML = [...S.meds.entries()].map(([k, set]) => {
+        const ds = [...set].sort();
+        const todayText = /ויטמין/.test(k) ? (set.has(today) ? " · היום כבר קיבל ✔️" : " · <b>היום עוד לא</b>") : "";
+        return `<div class="sum-med"><b><bdi>${esc(k)}</bdi></b> · ניתן ב-${ds.length} ימים: ${ds.map((d) => dm(strToDate(d))).join(", ")}${todayText}</div>`;
+      }).join("");
+    }
+
+    // ---- מה חסר ----
+    const missing = [];
+    if (!state.data.profile.birthDate) missing.push("תאריך לידה");
+    if (!latestCheckup("weight")) missing.push("משקל");
+    $("#sumNote").textContent = missing.length
+      ? `כדי להשוות את הכמויות להמלצה, חסרים ${hebList(missing)} (${missing[0] === "תאריך לידה" ? "⚙️ הגדרות" : "טיפת חלב"}).`
+      : "";
+  }
+
+  // ציר זמן: שורה לכל יום, משמאל לימין הפוך (00:00 בצד ימין) כמו ביומן
+  function timelineSvg(S) {
+    const W = chartWidth("#sumTimeline"), Lw = 56, R = 6, T = 22, RH = 34;
+    const pw = W - Lw - R;
+    const days = [];
+    for (let d = dateToStr(S.start); d <= todayStr(); d = addDays(d, 1)) days.push(d);
+    days.reverse(); // היום למעלה
+    const H = T + days.length * RH + 4;
+    const x = (min) => W - Lw - (min / 1440) * pw;
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="svg tl" role="img" aria-label="שינה, האכלות וחיתולים בכל יום">`;
+    for (let h = 0; h <= 24; h += 6) {
+      s += `<text class="axis" x="${x(h * 60)}" y="${T - 8}" text-anchor="middle">${pad(h % 24)}:00</text>`;
+      s += `<line class="grid" x1="${x(h * 60)}" x2="${x(h * 60)}" y1="${T - 2}" y2="${H - 4}"/>`;
+    }
+    const today = todayStr();
+    days.forEach((d, i) => {
+      const y0 = T + i * RH;
+      const dayStart = strToDate(d).getTime(), dayEnd = dayStart + DAY_MS;
+      const dd = strToDate(d);
+      s += `<g class="wday" data-day="${d}">`;
+      s += `<rect class="tl-row" x="${W - Lw - pw}" y="${y0 + 3}" width="${pw}" height="${RH - 6}" rx="6"/>`;
+      // חלקים מחוץ לשבוע (לפני ההתחלה, אחרי עכשיו)
+      const winS = Math.max(dayStart, S.start.getTime()), winE = Math.min(dayEnd, S.end.getTime());
+      if (winS > dayStart) s += `<rect class="tl-out" x="${x((winS - dayStart) / 60000)}" y="${y0 + 3}" width="${x(0) - x((winS - dayStart) / 60000)}" height="${RH - 6}"/>`;
+      if (winE < dayEnd) s += `<rect class="tl-out" x="${x(1440)}" y="${y0 + 3}" width="${x((winE - dayStart) / 60000) - x(1440)}" height="${RH - 6}"/>`;
+      S.sleeps.forEach((z) => {
+        const a = Math.max(z.s.getTime(), dayStart), b = Math.min(z.e.getTime(), dayEnd);
+        if (b <= a) return;
+        const xa = x((a - dayStart) / 60000), xb = x((b - dayStart) / 60000);
+        s += `<rect class="tl-sleep hit" x="${xb}" y="${y0 + 6}" width="${Math.max(1.5, xa - xb)}" height="${RH - 16}" rx="3" data-tip="${esc(`😴 ${z.ongoing ? `מ-${hm(z.s)} ועד עכשיו` : span(hm(z.s), hm(z.e))} · ${hoursText(z.e - z.s)}`)}"/>`;
+      });
+      S.list.forEach((e) => {
+        if (e.at.slice(0, 10) !== d) return;
+        const cx = x(minutesOfDay(e.at));
+        if (e.type === "feed") s += `<circle class="tl-feed hit" cx="${cx}" cy="${y0 + RH / 2 - 2}" r="4" data-tip="${esc(`🍼 ${e.at.slice(11, 16)} · ${eventTitle(e)}`)}"/>`;
+        if (e.type === "diaper") s += `<circle class="${e.poop ? "tl-poop" : "tl-pee"} hit" cx="${cx}" cy="${y0 + RH - 5}" r="2.6" data-tip="${esc(`${eventEmoji(e)} ${e.at.slice(11, 16)} · ${eventTitle(e)}`)}"/>`;
+      });
+      s += `<text class="axis ${d === today ? "today-t" : ""}" x="${W - Lw + 8}" y="${y0 + RH / 2 + 4}" text-anchor="start">${DAY_SHORT[dd.getDay()]} ${dm(dd)}</text></g>`;
+    });
+    return s + "</svg>";
   }
 
   // ---------- פילס (כפתורי בחירה) ----------
@@ -1017,6 +1286,9 @@
     state.view = v;
     $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === v));
     $$(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${v}`));
+    $("#summaryBtn").classList.toggle("on", v === "summary");
+    $("#summaryBtn").setAttribute("aria-pressed", v === "summary" ? "true" : "false");
+    if (v === "summary") renderSummary();
     if (v === "charts") renderCharts();
     if (v === "growth") renderGrowth();
     if (v === "day") renderDay();
@@ -1110,6 +1382,15 @@
 
     $$("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
     $("#settingsBtn").addEventListener("click", openSettings);
+    $("#summaryBtn").addEventListener("click", () => { setView(state.view === "summary" ? "day" : "summary"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    $("#summaryClose").addEventListener("click", () => setView("day"));
+    const openDay = (e) => {
+      if (e.target.closest("[data-tip]")) return;
+      const d = e.target.closest("[data-day]");
+      if (d) { state.day = d.dataset.day; setView("day"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    };
+    $("#sumTimeline").addEventListener("click", openDay);
+    $("#sumFeed").addEventListener("click", openDay);
     $("#startEdit").addEventListener("click", openSettings);
     $("#settingsForm").addEventListener("submit", saveSettings);
     $("#joinForm").addEventListener("submit", saveJoin);

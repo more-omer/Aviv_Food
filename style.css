@@ -364,3 +364,32 @@ a { color: var(--accent); }
     radial-gradient(circle at 8% 75%, rgba(255,255,255,.25) 0 1px, transparent 1.5px),
     linear-gradient(135deg, var(--head-1), var(--head-2));
 }
+
+/* הסיכום השבועי */
+.icon-btn.on { background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.45); }
+.small-btn { padding: 7px 12px; font-size: .86rem; }
+.sum-head { border-top: 4px solid var(--accent); }
+.sum-lead { margin: 8px 0 0; line-height: 1.6; font-size: 1rem; }
+.sum-tiles { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { .sum-tiles { grid-template-columns: repeat(4, 1fr); } }
+.sum-sub { margin: 14px 0 6px; font-size: .92rem; }
+.sum-bars { display: grid; gap: 6px; }
+.sb-row { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 8px; font-size: .84rem; cursor: pointer; }
+.sb-day { color: var(--muted); white-space: nowrap; }
+.sb-track { position: relative; height: 14px; background: var(--soft); border-radius: 7px; overflow: hidden; }
+.sb-fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--accent); border-radius: 7px; }
+.sb-band { position: absolute; inset-block: 0; background: var(--band); border-inline: 1.5px dashed var(--band-line); z-index: 1; }
+.sb-val { font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
+.sum-med { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.sum-med:last-child { border-bottom: 0; }
+.svg .tl-row { fill: var(--soft); }
+.svg .tl-out { fill: var(--card); opacity: .7; }
+.svg .tl-sleep { fill: #8b7fd6; opacity: .85; }
+.svg .tl-feed { fill: var(--p2); stroke: var(--card); stroke-width: 1.5; }
+.svg .tl-pee { fill: #38a8e8; }
+.svg .tl-poop { fill: #a0703c; }
+.pdot.lg-sleep { background: #8b7fd6; border-radius: 3px; width: 16px; }
+.pdot.lg-feed { background: var(--p2); }
+.pdot.lg-pee { background: #38a8e8; }
+.pdot.lg-poop { background: #a0703c; }
+#sumNote:empty { display: none; }
