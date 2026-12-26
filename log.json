@@ -190,6 +190,7 @@
   {"id":"my4cc0blp8kb","at":"2026-12-26T13:33","by":"אמא","type":"burp"},
   {"id":"my4fcov70egk","at":"2026-12-26T13:45","type":"diaper","by":"אמא","pee":true},
   {"id":"my4cuz2z9t96","at":"2026-12-26T13:47","by":"אבא","type":"burp"},
-  {"id":"my4fd1o8z8p6","at":"2026-12-26T14:57","by":"אבא","type":"diaper","pee":true,"poop":true}
+  {"id":"my4fd1o8z8p6","at":"2026-12-26T14:57","by":"אבא","type":"diaper","pee":true,"poop":true},
+  {"id":"my4ff3s97zf6","at":"2026-12-26T14:59","by":"אבא","type":"sleep","state":"asleep"}
 ]
 }
