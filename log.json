@@ -220,7 +220,7 @@
   {"id":"my5oam4g337b","at":"2026-12-27T11:20","type":"diaper","by":"אמא","pee":true,"poop":true},
   {"id":"my5ob7tmn05i","at":"2026-12-27T11:47","type":"feed","by":"אמא","method":"bottle","ml":70,"milk":"formula","note":"סיים 12:12"},
   {"id":"my5r93z4ylpy","at":"2026-12-27T13:18","type":"feed","by":"אמא","method":"bottle","ml":70,"milk":"formula","note":"סיים 13:35\nפלט כמעט הכל"},
-  {"id":"my5tbyle9kk7","at":"2026-12-27T14:16","type":"feed","by":"אמא","method":"bottle","ml":60,"milk":"formula"},
+  {"id":"my5tbyle9kk7","at":"2026-12-27T14:16","type":"feed","by":"אמא","method":"bottle","ml":30,"milk":"formula","note":"סיים ב14:45"},
   {"id":"my5tvuuhxvoe","at":"2026-12-27T14:32","by":"אמא","type":"diaper","pee":true,"poop":true}
 ]
 }
