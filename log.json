@@ -210,6 +210,7 @@
   {"id":"my576ywmcunb","at":"2026-12-27T03:57","by":"אמא","type":"sleep","state":"awake"},
   {"id":"my5773x530lg","at":"2026-12-27T03:57","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula","note":"סיים 4:19"},
   {"id":"my58gtj3f6xo","at":"2026-12-27T04:22","type":"sleep","by":"אמא","state":"asleep"},
-  {"id":"my5dd6btm2wm","at":"2026-12-27T06:49","by":"אמא","type":"sleep","state":"awake"}
+  {"id":"my5dd6btm2wm","at":"2026-12-27T06:49","by":"אמא","type":"sleep","state":"awake"},
+  {"id":"my5ddctyxw10","at":"2026-12-27T06:49","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula"}
 ]
 }
