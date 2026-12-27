@@ -128,7 +128,7 @@ main { max-width: 720px; margin: 0 auto; padding: 8px 16px; }
 .card-head h2 { margin: 0; }
 
 /* Quick add */
-.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 4px; }
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
 .quick button {
   border: 0; background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
   padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -401,7 +401,29 @@ a { color: var(--accent); }
   .title { gap: 8px; }
   .logo { font-size: 1.7rem; padding: 3px 6px; }
   .top h1 { font-size: 1.2rem; }
-  .top-btns { gap: 6px; }
+  .top-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .icon-btn { width: 40px; height: 40px; font-size: 1.1rem; }
   .top .sub { font-size: .72rem; }
 }
+
+/* אוכל מוצק */
+.svg .emoji-solid { font-size: 17px; }
+.svg .tl-solid { fill: #2f9e5b; stroke: var(--card); stroke-width: 1; }
+.pdot.lg-solid { background: #2f9e5b; border-radius: 2px; }
+.chips-row button.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.solid-warn { background: var(--danger-bg); color: var(--danger); border-radius: 12px; padding: 8px 12px; font-size: .92rem; line-height: 1.5; }
+.solid-warn p { margin: 4px 0; }
+#solidAdd { margin-top: 12px; }
+.solid-alert { background: var(--danger-bg); border: 2px solid var(--danger); }
+.solid-bad { padding: 6px 0; }
+.solid-bad.editable { cursor: pointer; }
+.al-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (min-width: 560px) { .al-grid { grid-template-columns: repeat(4, 1fr); } }
+.al-tile { background: var(--soft); border-radius: 14px; padding: 10px 12px; border: 2px solid transparent; }
+.al-name { font-weight: 700; }
+.al-st { font-size: .86rem; margin-top: 2px; }
+.al-none .al-st { color: var(--muted); }
+.al-ok { border-color: var(--p3); }
+.al-watch { border-color: var(--p4); }
+.al-bad { border-color: var(--danger); background: var(--danger-bg); }
+.tbl tbody th.food-name { white-space: normal; }

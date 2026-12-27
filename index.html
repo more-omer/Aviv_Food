@@ -23,6 +23,7 @@
     </div>
     <div class="top-btns">
       <button class="icon-btn" id="summaryBtn" title="הסיכום השבועי" aria-label="הסיכום השבועי" aria-pressed="false">📅</button>
+      <button class="icon-btn" id="solidsBtn" title="אוכל מוצק" aria-label="סיכום אוכל מוצק" aria-pressed="false">🍔</button>
       <button class="icon-btn" id="themeBtn" title="מצב לילה" aria-label="מצב לילה">🌙</button>
       <button class="icon-btn" id="settingsBtn" title="הגדרות" aria-label="הגדרות">⚙️</button>
     </div>
@@ -47,6 +48,7 @@
 
       <div class="quick hidden" id="quickAdd">
         <button data-quick="feed" class="q-feed"><span>🍼</span>האכלה</button>
+        <button data-quick="solid"><span>🌭</span>אוכל מוצק</button>
         <button data-quick="burp"><span>😮‍💨</span>גרעפס</button>
         <button data-quick="pee"><span>💧</span>פיפי</button>
         <button data-quick="poop"><span>💩</span>קקי</button>
@@ -111,7 +113,7 @@
         <p class="muted small">שורה לכל יום. הפס הסגול הוא שינה, העיגולים הם האכלות, והנקודות למטה הן חיתולים. לחיצה על יום פותחת אותו ביומן.</p>
         <div id="sumTimeline" class="chart"></div>
         <div class="legend">
-          <span><i class="pdot lg-sleep"></i>שינה</span><span><i class="pdot lg-feed"></i>האכלה</span>
+          <span><i class="pdot lg-sleep"></i>שינה</span><span><i class="pdot lg-feed"></i>האכלה</span><span><i class="pdot lg-solid"></i>אוכל מוצק</span>
           <span><i class="pdot lg-pee"></i>פיפי</span><span><i class="pdot lg-poop"></i>קקי</span>
         </div>
       </div>
@@ -128,6 +130,33 @@
         <div id="sumMed"></div>
       </div>
       <p class="muted small center" id="sumNote"></p>
+    </section>
+
+    <!-- אוכל מוצק (נפתח מכפתור ההמבורגר למעלה) -->
+    <section id="view-solids" class="view">
+      <div class="card sum-head">
+        <div class="card-head">
+          <h2>🍔 אוכל מוצק</h2>
+          <button type="button" class="btn ghost small-btn" id="solidsClose">חזרה ליומן</button>
+        </div>
+        <p class="sum-lead" id="solidLead"></p>
+        <button type="button" class="btn primary wide hidden" id="solidAdd">🌭 הוספת אוכל מוצק</button>
+      </div>
+      <div class="card solid-alert hidden" id="solidBad"></div>
+      <div class="card">
+        <h2>🥜 אלרגנים</h2>
+        <div class="al-grid" id="allergenGrid"></div>
+        <p class="muted small">אלרגן חדש נותנים אחד בכל פעם, בכמות קטנה, כשהתינוק בריא ואפשר להשגיח עליו. אם יש לו אקזמה או אלרגיה ידועה, מתייעצים עם רופא לפני.</p>
+      </div>
+      <div class="card">
+        <h2>🍽️ מה הוא כבר טעם</h2>
+        <div class="table-wrap" id="foodTable"></div>
+      </div>
+      <div class="card">
+        <h2>📋 ארוחות אחרונות</h2>
+        <div id="solidMeals"></div>
+      </div>
+      <p class="disclaimer">סכנת חנק: לא נותנים אגוזים שלמים, ענבים שלמים או נקניקייה בעיגולים. דבש רק אחרי גיל שנה. המעקב לא מחליף ייעוץ של רופא/ה או טיפת חלב.</p>
     </section>
 
     <!-- טיפת חלב -->
@@ -215,6 +244,30 @@
           <button type="button" data-value="pee">💧 פיפי</button>
           <button type="button" data-value="poop">💩 קקי</button>
         </div>
+      </div>
+
+      <div class="sect" data-for="solid">
+        <label>מה הוא אכל?<input type="text" name="foods" autocomplete="off" placeholder="למשל: בטטה, טחינה"></label>
+        <div class="chips-row" id="foodChips"></div>
+        <fieldset><legend>כמה?</legend>
+          <div class="pills" data-name="amount">
+            <button type="button" data-value="taste">טעימה</button>
+            <button type="button" data-value="little">קצת</button>
+            <button type="button" data-value="most">רוב המנה</button>
+            <button type="button" data-value="all">הכול</button>
+          </div>
+        </fieldset>
+        <fieldset><legend>יש בזה אלרגן? <small class="muted">(מסומן לבד לפי השם, כדאי לבדוק)</small></legend>
+          <div class="pills small multi" data-name="allergens"></div>
+        </fieldset>
+        <fieldset><legend>הייתה תגובה?</legend>
+          <div class="pills" data-name="reaction">
+            <button type="button" data-value="watch">👀 עוד לא יודעים</button>
+            <button type="button" data-value="ok">✅ לא</button>
+            <button type="button" data-value="yes">⚠️ כן</button>
+          </div>
+        </fieldset>
+        <div class="solid-warn hidden" id="solidWarn"></div>
       </div>
 
       <div class="sect" data-for="spit">
