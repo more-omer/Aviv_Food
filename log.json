@@ -206,6 +206,7 @@
   {"id":"my4yc4sc1ucl","at":"2026-12-26T23:49","by":"אבא","type":"diaper","pee":true},
   {"id":"my4ye7vkml7b","at":"2026-12-26T23:50","type":"med","by":"אמא","what":"ויטמין D"},
   {"id":"my4yhcuikoj8","at":"2026-12-26T23:53","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula","note":"סיים 00:25"},
-  {"id":"my50q5bz4o9n","at":"2026-12-26T23:54","type":"sleep","by":"אבא","state":"asleep"}
+  {"id":"my50q5bz4o9n","at":"2026-12-26T23:54","type":"sleep","by":"אבא","state":"asleep"},
+  {"id":"my576ywmcunb","at":"2026-12-27T03:57","by":"אמא","type":"sleep","state":"awake"}
 ]
 }
