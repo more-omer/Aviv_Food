@@ -213,6 +213,7 @@
   {"id":"my5dd6btm2wm","at":"2026-12-27T06:49","by":"אמא","type":"sleep","state":"awake"},
   {"id":"my5ekhc759dw","at":"2026-12-27T07:23","by":"אמא","type":"diaper","pee":true,"poop":true},
   {"id":"my5g6ffu3xpn","at":"2026-12-27T08:08","by":"אמא","type":"sleep","state":"asleep"},
-  {"id":"my5jup1gt3hs","at":"2026-12-27T09:51","by":"אמא","type":"sleep","state":"awake"}
+  {"id":"my5jup1gt3hs","at":"2026-12-27T09:51","by":"אמא","type":"sleep","state":"awake"},
+  {"id":"my5jure6c654","at":"2026-12-27T09:51","by":"אמא","type":"diaper","pee":true,"poop":true}
 ]
 }
