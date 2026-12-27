@@ -11,7 +11,7 @@
   // סוגי אירועים
   const TYPES = {
     feed: { emoji: "🍼", label: "האכלה" },
-    solid: { emoji: "🌭", label: "אוכל מוצק" },
+    solid: { emoji: "🥣", label: "אוכל מוצק" },
     burp: { emoji: "😮‍💨", label: "גרעפס" },
     diaper: { emoji: "🧷", label: "חיתול" },
     spit: { emoji: "🤮", label: "פליטה" },
@@ -402,7 +402,7 @@
         <div class="t-cap">מומלץ ליממה: ${rng(lo, hi)} מ״ל</div></div>`;
     }
     totals += `</div><div class="mini-stats">
-      <span>💧 ${st.pee} פיפי</span><span>💩 ${st.poop} קקי</span><span>😮‍💨 ${st.burp} גרעפסים</span><span>🤮 ${st.spit} פליטות</span><span>🌭 ${st.solid} אוכל מוצק</span></div>`;
+      <span>💧 ${st.pee} פיפי</span><span>💩 ${st.poop} קקי</span><span>😮‍💨 ${st.burp} גרעפסים</span><span>🤮 ${st.spit} פליטות</span><span>🥣 ${st.solid} אוכל מוצק</span></div>`;
     $("#dayTotals").innerHTML = totals;
     $("#dayChart").innerHTML = dayChartSvg(st, rec);
     renderLegend($("#parentLegend"));
@@ -476,7 +476,7 @@
     });
     // אוכל מוצק: שורה משלו, כדי שלא יתערבב עם שאר הסמלים
     st.list.filter((e) => e.type === "solid").forEach((e) => {
-      s += `<text class="emoji-solid hit" x="${x(minutesOfDay(e.at))}" y="${rowY + 22}" text-anchor="middle" data-tip="${esc(`${e.at.slice(11, 16)} · ${eventTitle(e)}${e.by ? " · " + e.by : ""}`)}">🌭</text>`;
+      s += `<text class="emoji-solid hit" x="${x(minutesOfDay(e.at))}" y="${rowY + 22}" text-anchor="middle" data-tip="${esc(`${e.at.slice(11, 16)} · ${eventTitle(e)}${e.by ? " · " + e.by : ""}`)}">🥣</text>`;
     });
     if (state.day === todayStr()) {
       const n = new Date();
@@ -497,7 +497,7 @@
 
     // טבלה: חיתולים ופליטות
     let t = `<table class="tbl"><thead><tr><th></th>${days.map((d) => `<th class="${d === today ? "is-today" : ""}">${DAY_SHORT[strToDate(d).getDay()]}<br><small>${strToDate(d).getDate()}/${strToDate(d).getMonth() + 1}</small></th>`).join("")}</tr></thead><tbody>`;
-    const rows = [["🍼 האכלות", "feeds"], ["🌭 מוצקים", "solid"], ["💧 פיפי", "pee"], ["💩 קקי", "poop"], ["😮‍💨 גרעפס", "burp"], ["🤮 פליטות", "spit"]];
+    const rows = [["🍼 האכלות", "feeds"], ["🥣 מוצקים", "solid"], ["💧 פיפי", "pee"], ["💩 קקי", "poop"], ["😮‍💨 גרעפס", "burp"], ["🤮 פליטות", "spit"]];
     rows.forEach(([label, k]) => {
       t += `<tr><th>${label}</th>${stats.map((s) => { const v = k === "feeds" ? s.feeds.length : s[k]; return `<td class="${v ? "" : "zero"}">${v}</td>`; }).join("")}</tr>`;
     });
@@ -910,7 +910,7 @@
         if (e.at.slice(0, 10) !== d) return;
         const cx = x(minutesOfDay(e.at));
         if (e.type === "feed") s += `<circle class="tl-feed hit" cx="${cx}" cy="${y0 + RH / 2 - 2}" r="4" data-tip="${esc(`🍼 ${e.at.slice(11, 16)} · ${eventTitle(e)}`)}"/>`;
-        if (e.type === "solid") s += `<rect class="tl-solid hit" x="${cx - 4}" y="${y0 + RH / 2 - 6}" width="8" height="8" rx="1.5" data-tip="${esc(`🌭 ${e.at.slice(11, 16)} · ${eventTitle(e)}`)}"/>`;
+        if (e.type === "solid") s += `<rect class="tl-solid hit" x="${cx - 4}" y="${y0 + RH / 2 - 6}" width="8" height="8" rx="1.5" data-tip="${esc(`🥣 ${e.at.slice(11, 16)} · ${eventTitle(e)}`)}"/>`;
         if (e.type === "diaper") s += `<circle class="${e.poop ? "tl-poop" : "tl-pee"} hit" cx="${cx}" cy="${y0 + RH - 5}" r="2.6" data-tip="${esc(`${eventEmoji(e)} ${e.at.slice(11, 16)} · ${eventTitle(e)}`)}"/>`;
       });
       s += `<text class="axis ${d === today ? "today-t" : ""}" x="${W - Lw + 8}" y="${y0 + RH / 2 + 4}" text-anchor="start">${DAY_SHORT[dd.getDay()]} ${dm(dd)}</text></g>`;
