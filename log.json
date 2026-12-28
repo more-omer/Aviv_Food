@@ -258,6 +258,7 @@
   {"id":"my7o759lx0fa","at":"2026-12-28T21:28","by":"אבא","type":"sleep","state":"asleep"},
   {"id":"my7ppux8on9u","at":"2026-12-28T22:11","by":"אבא","type":"sleep","state":"awake"},
   {"id":"my7pu6id84vy","at":"2026-12-28T22:14","type":"feed","by":"אבא","method":"bottle","ml":100,"milk":"formula","note":"סיום 22:30"},
-  {"id":"my7qg0nylf3q","at":"2026-12-28T22:31","by":"אבא","type":"sleep","state":"asleep"}
+  {"id":"my7qg0nylf3q","at":"2026-12-28T22:31","by":"אבא","type":"sleep","state":"asleep"},
+  {"id":"my7qsfcgmhcb","at":"2026-12-28T22:40","type":"med","by":"אבא","what":"ליקציק"}
 ]
 }
