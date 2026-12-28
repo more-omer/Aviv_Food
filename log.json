@@ -240,6 +240,7 @@
   {"id":"my6q75hup3c8","at":"2026-12-28T05:36","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula","note":"סיים 5:55"},
   {"id":"my6rhacrycl8","at":"2026-12-28T06:00","type":"sleep","by":"אמא","state":"asleep"},
   {"id":"my6utcwvtmms","at":"2026-12-28T07:40","type":"sleep","by":"אבא","state":"awake"},
-  {"id":"my6uto66iowg","at":"2026-12-28T07:46","by":"אבא","type":"burp"}
+  {"id":"my6uto66iowg","at":"2026-12-28T07:46","by":"אבא","type":"burp"},
+  {"id":"my6v49hikdwb","at":"2026-12-28T07:54","by":"אבא","type":"sleep","state":"asleep"}
 ]
 }
