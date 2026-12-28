@@ -260,8 +260,8 @@
   {"id":"my7pu6id84vy","at":"2026-12-28T22:14","type":"feed","by":"אבא","method":"bottle","ml":100,"milk":"formula","note":"סיום 22:30"},
   {"id":"my7qg0nylf3q","at":"2026-12-28T22:31","by":"אבא","type":"sleep","state":"asleep"},
   {"id":"my7qsfcgmhcb","at":"2026-12-28T22:40","type":"med","by":"אבא","what":"ליקציק"},
+  {"id":"my7s2dm7qbhl","at":"2026-12-28T22:50","type":"sleep","by":"אמא","state":"awake"},
   {"id":"my7rbgpp5uzm","at":"2026-12-28T22:55","type":"diaper","by":"אמא","pee":true,"poop":true},
-  {"id":"my7rv93q1b0h","at":"2026-12-28T23:11","type":"med","by":"אמא","what":"ויטמין D"},
-  {"id":"my7s2dm7qbhl","at":"2026-12-28T23:16","by":"אמא","type":"sleep","state":"awake"}
+  {"id":"my7rv93q1b0h","at":"2026-12-28T23:11","type":"med","by":"אמא","what":"ויטמין D"}
 ]
 }
