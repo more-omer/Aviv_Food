@@ -243,6 +243,7 @@
   {"id":"my6uto66iowg","at":"2026-12-28T07:46","by":"אבא","type":"burp"},
   {"id":"my6v49hikdwb","at":"2026-12-28T07:54","by":"אבא","type":"sleep","state":"asleep"},
   {"id":"my6x67c3wf9c","at":"2026-12-28T08:45","type":"sleep","by":"אבא","state":"awake"},
-  {"id":"my6x69hz0no7","at":"2026-12-28T08:52","by":"אבא","type":"diaper","pee":true}
+  {"id":"my6x69hz0no7","at":"2026-12-28T08:52","by":"אבא","type":"diaper","pee":true},
+  {"id":"my6x90d4w64f","at":"2026-12-28T08:54","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula"}
 ]
 }
