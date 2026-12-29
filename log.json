@@ -286,6 +286,7 @@
   {"id":"my955t55o4b6","at":"2026-12-29T22:11","type":"bath","by":"אבא"},
   {"id":"my958knbwxej","at":"2026-12-29T22:13","by":"אבא","type":"burp"},
   {"id":"my95ib9svajy","at":"2026-12-29T22:20","type":"med","by":"אבא","what":"ליקציק"},
-  {"id":"my96lbntdl3j","at":"2026-12-29T22:51","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula"}
+  {"id":"my96lbntdl3j","at":"2026-12-29T22:51","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula"},
+  {"id":"my98hmsv4j5g","at":"2026-12-29T23:44","by":"אמא","type":"diaper","pee":true}
 ]
 }
