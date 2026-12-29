@@ -280,6 +280,7 @@
   {"id":"my8pmhlyy6yo","at":"2026-12-29T14:56","type":"feed","by":"אמא","method":"bottle","ml":50,"milk":"formula"},
   {"id":"my8treo1zfvo","at":"2026-12-29T16:52","type":"feed","by":"אבא","method":"bottle","ml":105,"milk":"formula","note":"סיום 17:30"},
   {"id":"my8v4iqwbudn","at":"2026-12-29T17:30","by":"אבא","type":"sleep","state":"asleep"},
-  {"id":"my92iun5yyro","at":"2026-12-29T20:57","type":"feed","by":"אמא","method":"bottle","ml":105,"milk":"formula"}
+  {"id":"my92iun5yyro","at":"2026-12-29T20:57","type":"feed","by":"אמא","method":"bottle","ml":105,"milk":"formula"},
+  {"id":"my937thm9gtg","at":"2026-12-29T21:16","by":"אבא","type":"sleep","state":"awake"}
 ]
 }
