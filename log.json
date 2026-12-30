@@ -301,6 +301,7 @@
   {"id":"my9zra3cq2op","at":"2026-12-30T12:27","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"mya2j69pi850","at":"2026-12-30T13:45","by":"אמא","type":"diaper","pee":true},
   {"id":"mya2jd1qxlqp","at":"2026-12-30T13:45","by":"אמא","type":"sleep","state":"awake"},
-  {"id":"mya39varnuob","at":"2026-12-30T13:57","type":"sleep","by":"אמא","state":"asleep"}
+  {"id":"mya39varnuob","at":"2026-12-30T13:57","type":"sleep","by":"אמא","state":"asleep"},
+  {"id":"mya49w5xn0xa","at":"2026-12-30T14:34","by":"אמא","type":"sleep","state":"awake"}
 ]
 }
