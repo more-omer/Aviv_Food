@@ -333,7 +333,7 @@
   {"id":"mybqvzdxbrxx","at":"2026-12-31T17:54","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula","note":"18:20"},
   {"id":"mybz30l0t2vf","at":"2026-12-31T20:20","type":"diaper","by":"אבא","pee":true},
   {"id":"mybz3f5i0g57","at":"2026-12-31T20:40","type":"sleep","by":"אבא","state":"asleep"},
-  {"id":"mybz2mcjrex4","at":"2026-12-31T21:44","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula"},
-  {"id":"mybz3q60bri8","at":"2026-12-31T21:44","by":"אבא","type":"sleep","state":"awake"}
+  {"id":"mybz3q60bri8","at":"2026-12-31T21:38","type":"sleep","by":"אבא","state":"awake"},
+  {"id":"mybz2mcjrex4","at":"2026-12-31T21:44","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula"}
 ]
 }
