@@ -334,7 +334,7 @@
   {"id":"mybz30l0t2vf","at":"2026-12-31T20:20","type":"diaper","by":"אבא","pee":true},
   {"id":"mybz3f5i0g57","at":"2026-12-31T20:40","type":"sleep","by":"אבא","state":"asleep"},
   {"id":"mybz3q60bri8","at":"2026-12-31T21:38","type":"sleep","by":"אבא","state":"awake"},
-  {"id":"mybz2mcjrex4","at":"2026-12-31T21:44","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula"},
+  {"id":"mybz2mcjrex4","at":"2026-12-31T21:44","type":"feed","by":"אבא","method":"bottle","ml":100,"milk":"formula"},
   {"id":"myc20s6s6ruf","at":"2026-12-31T22:45","type":"diaper","by":"אבא","pee":true,"poop":true},
   {"id":"myc2smnb5i3f","at":"2026-12-31T23:10","type":"spit","by":"אבא","size":"small"}
 ]
