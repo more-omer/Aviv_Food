@@ -338,6 +338,7 @@
   {"id":"myc20s6s6ruf","at":"2026-12-31T22:45","type":"diaper","by":"אבא","pee":true,"poop":true},
   {"id":"myc2smnb5i3f","at":"2026-12-31T23:10","type":"spit","by":"אבא","size":"small"},
   {"id":"myc2tg2fh1b1","at":"2026-12-31T23:28","type":"feed","by":"אבא","method":"bottle","ml":30,"milk":"formula"},
-  {"id":"myc5n44viy54","at":"2027-01-01T00:48","by":"אמא","type":"diaper","pee":true}
+  {"id":"myc5n44viy54","at":"2027-01-01T00:48","by":"אמא","type":"diaper","pee":true},
+  {"id":"myc68k92wftm","at":"2027-01-01T01:04","by":"אמא","type":"sleep","state":"asleep"}
 ]
 }
