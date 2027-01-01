@@ -349,6 +349,7 @@
   {"id":"mycqqhwup1su","at":"2027-01-01T10:00","type":"sleep","by":"אבא","state":"awake"},
   {"id":"mycqqzr03djf","at":"2027-01-01T10:38","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula","note":"סיום 10:57"},
   {"id":"mycrucwh9ev4","at":"2027-01-01T11:00","type":"burp","by":"אבא"},
-  {"id":"mycv9uujn62n","at":"2027-01-01T12:45","by":"אבא","type":"sleep","state":"asleep"}
+  {"id":"mycv9uujn62n","at":"2027-01-01T12:45","by":"אבא","type":"sleep","state":"asleep"},
+  {"id":"mycvahvo74py","at":"2027-01-01T12:46","by":"אבא","type":"diaper","pee":true}
 ]
 }
