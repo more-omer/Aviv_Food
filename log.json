@@ -355,6 +355,7 @@
   {"id":"mycxroe6fahr","at":"2027-01-01T13:30","type":"diaper","by":"אמא","pee":true},
   {"id":"mycwxvdcocbm","at":"2027-01-01T13:32","type":"feed","by":"אמא","method":"bottle","ml":80,"milk":"formula","note":"סיים 13:50"},
   {"id":"mycwy9d6i6ko","at":"2027-01-01T13:32","type":"bath","by":"אמא"},
-  {"id":"mycxq4t6zc14","at":"2027-01-01T14:25","type":"sleep","by":"אמא","state":"asleep"}
+  {"id":"mycxq4t6zc14","at":"2027-01-01T14:25","type":"sleep","by":"אמא","state":"asleep"},
+  {"id":"myd1eijo7cjy","at":"2027-01-01T15:37","by":"אמא","type":"sleep","state":"awake"}
 ]
 }
