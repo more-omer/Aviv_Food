@@ -357,7 +357,7 @@
   {"id":"mycwy9d6i6ko","at":"2027-01-01T13:32","type":"bath","by":"אמא"},
   {"id":"mycxq4t6zc14","at":"2027-01-01T14:25","type":"sleep","by":"אמא","state":"asleep"},
   {"id":"myd1eijo7cjy","at":"2027-01-01T15:25","type":"sleep","by":"אמא","state":"awake"},
-  {"id":"myd2gwk501ew","at":"2027-01-01T16:06","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula"},
+  {"id":"myd2gwk501ew","at":"2027-01-01T16:06","type":"feed","by":"אמא","method":"bottle","ml":90,"milk":"formula"},
   {"id":"myd3gaol75cv","at":"2027-01-01T16:34","by":"אמא","type":"burp"}
 ]
 }
