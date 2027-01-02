@@ -380,6 +380,7 @@
   {"id":"mye4eu7k1xdb","at":"2027-01-02T07:10","type":"sleep","by":"אבא","state":"asleep"},
   {"id":"mye4f5al06uv","at":"2027-01-02T08:10","type":"sleep","by":"אבא","state":"awake"},
   {"id":"mye4eck7aa0u","at":"2027-01-02T09:00","type":"burp","by":"אבא"},
-  {"id":"mye4e45jggad","at":"2027-01-02T09:48","by":"אבא","type":"diaper","pee":true,"poop":true}
+  {"id":"mye4e45jggad","at":"2027-01-02T09:48","by":"אבא","type":"diaper","pee":true,"poop":true},
+  {"id":"mye4yr79ip6p","at":"2027-01-02T10:04","type":"feed","by":"אבא","method":"bottle","ml":120,"milk":"formula"}
 ]
 }
