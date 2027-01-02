@@ -393,6 +393,6 @@
   {"id":"myecldf0bkji","at":"2027-01-02T13:38","by":"אמא","type":"sleep","state":"asleep"},
   {"id":"myeedff2o9sm","at":"2027-01-02T14:25","type":"feed","by":"אבא","method":"bottle","ml":80,"milk":"formula","note":"סיום 14:45"},
   {"id":"myejr175f3mw","at":"2027-01-02T16:58","by":"אבא","type":"diaper","pee":true,"poop":true},
-  {"id":"myekh66ximgz","at":"2027-01-02T17:18","type":"feed","by":"אמא","method":"bottle","ml":80,"milk":"formula"}
+  {"id":"myekh66ximgz","at":"2027-01-02T17:18","type":"feed","by":"אבא","method":"bottle","ml":80,"milk":"formula"}
 ]
 }
