@@ -385,6 +385,7 @@
   {"id":"mye5pl71aity","at":"2027-01-02T10:25","by":"אבא","type":"burp"},
   {"id":"mye62kqml14f","at":"2027-01-02T10:35","by":"אבא","type":"sleep","state":"asleep"},
   {"id":"mye65vm5c2od","at":"2027-01-02T10:38","by":"אבא","type":"sleep","state":"awake"},
-  {"id":"mye7tqb9sbco","at":"2027-01-02T10:56","type":"sleep","by":"אבא","state":"asleep"}
+  {"id":"mye7tqb9sbco","at":"2027-01-02T10:56","type":"sleep","by":"אבא","state":"asleep"},
+  {"id":"mye8rldcshic","at":"2027-01-02T11:51","by":"אמא","type":"sleep","state":"awake"}
 ]
 }
