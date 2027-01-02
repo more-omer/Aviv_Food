@@ -372,7 +372,6 @@
   {"id":"mydkeykwcu6x","at":"2027-01-02T00:29","by":"אבא","type":"diaper","pee":true},
   {"id":"mydkfeazbplm","at":"2027-01-02T00:29","type":"med","by":"אבא","what":"ויטמין D"},
   {"id":"mydkfkfoc6r5","at":"2027-01-02T00:29","by":"אבא","type":"sleep","state":"asleep"},
-  {"id":"mydqiwsz7y2f","at":"2027-01-02T03:20","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula","note":"לא אכל רק שנדע שעת הכנה למטרנה"},
   {"id":"mydsylym8uqp","at":"2027-01-02T04:28","by":"אמא","type":"sleep","state":"awake"},
   {"id":"mydsyq6iz953","at":"2027-01-02T04:28","type":"feed","by":"אמא","method":"bottle","ml":120,"milk":"formula"}
 ]
