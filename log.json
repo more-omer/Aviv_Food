@@ -386,11 +386,11 @@
   {"id":"mye62kqml14f","at":"2027-01-02T10:35","by":"אבא","type":"sleep","state":"asleep"},
   {"id":"mye65vm5c2od","at":"2027-01-02T10:38","by":"אבא","type":"sleep","state":"awake"},
   {"id":"mye7tqb9sbco","at":"2027-01-02T10:56","type":"sleep","by":"אבא","state":"asleep"},
+  {"id":"myefajhmpfai","at":"2027-01-02T11:00","type":"spit","by":"אבא","size":"small"},
   {"id":"mye8rldcshic","at":"2027-01-02T11:51","by":"אמא","type":"sleep","state":"awake"},
   {"id":"mye9wxvmzg55","at":"2027-01-02T12:23","type":"feed","by":"אמא","method":"bottle","ml":60,"milk":"formula"},
   {"id":"myebxat0869x","at":"2027-01-02T13:09","type":"diaper","by":"אמא","pee":true,"poop":true},
   {"id":"myecldf0bkji","at":"2027-01-02T13:38","by":"אמא","type":"sleep","state":"asleep"},
-  {"id":"myeedff2o9sm","at":"2027-01-02T14:25","type":"feed","by":"אבא","method":"bottle","ml":80,"milk":"formula","note":"סיום 14:45"},
-  {"id":"myefajhmpfai","at":"2027-01-02T14:53","by":"אבא","type":"spit","size":"small"}
+  {"id":"myeedff2o9sm","at":"2027-01-02T14:25","type":"feed","by":"אבא","method":"bottle","ml":80,"milk":"formula","note":"סיום 14:45"}
 ]
 }
